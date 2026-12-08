@@ -13,6 +13,9 @@ export const DEAL_ENDS = null; // e.g. "December 31, 2026"
 // Root-relative so the same links work from the subpages (/pages/...) too
 export const NAV_LINKS = [
   { label: "Features", href: "/#features" },
+  // `menu` items open a dropdown on desktop and are plain links in the mobile menu
+  { label: "Use cases", href: "/pages/use-cases", menu: "use-cases" },
+  { label: "Industries", href: "/pages/industries", menu: "industries" },
   { label: "Creatives", href: "/#creatives" },
   { label: "Integrations", href: "/#integrations" },
   { label: "Pricing", href: "/#deal" },

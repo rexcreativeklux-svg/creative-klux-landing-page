@@ -99,7 +99,7 @@ export function RealResults() {
       <div className="mx-auto max-w-[1180px]">
         <div className="lp-reveal flex flex-wrap items-end justify-between gap-[30px]">
           <div>
-            <Pill>Benefit</Pill>
+            <Pill>Why Klux</Pill>
             <SectionTitle className="mt-4 max-w-[640px]">Designed to deliver real results</SectionTitle>
           </div>
           <p className="max-w-[380px] text-[16.5px] leading-[1.6] text-[#475569]">

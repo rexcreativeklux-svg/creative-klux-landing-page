@@ -8,10 +8,6 @@ import { TESTIMONIALS } from "./content";
 // colour blur fading down into white; the wide card fades a photo into white.
 const card = "relative overflow-hidden rounded-[40px] bg-white px-[30px] py-8 max-sm:rounded-[28px] max-sm:p-6";
 
-function QuoteMark() {
-  return <span className="font-display block text-[56px] leading-[.5] font-bold text-[#d9d0ff]" aria-hidden="true">“</span>;
-}
-
 function Stars({ rating }) {
   return (
     <div className="flex gap-1" aria-label={`${rating} out of 5 stars`}>
@@ -32,14 +28,17 @@ function Initials({ name }) {
   );
 }
 
-// Stat card: a blurred colour wash at the top melting into the white card
+// Audience name, set large like the bento's old stat numbers
+const audienceTitle = "font-display text-[32px] leading-[1.15] font-semibold tracking-[-.02em] max-sm:text-[28px]";
+
+// Colour-wash card: a blurred colour wash at the top melting into the white card
 function StatCard({ value, label, wash, className = "" }) {
   return (
     <div className={`${card} flex flex-col justify-end ${className}`}>
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[78%]" style={{ background: wash }} />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[78%] bg-gradient-to-b from-transparent from-35% to-white" />
       <div className="relative">
-        <div className="font-display text-[48px] leading-[1.2] font-semibold tracking-[-.02em]">{value}</div>
+        <h3 className={audienceTitle}>{value}</h3>
         <p className="mt-4 text-[16px] leading-[1.7] text-[#576470]">{label}</p>
       </div>
     </div>
@@ -49,26 +48,29 @@ function StatCard({ value, label, wash, className = "" }) {
 export function ResultsBento() {
   const quote = TESTIMONIALS[0];
   return (
-    <section className="px-[30px] pb-[120px] max-sm:px-3 max-sm:pb-20">
+    <section id="who-its-for" className="px-[30px] pb-[120px] max-sm:px-3 max-sm:pb-20">
       <div className="mx-auto max-w-[1376px] rounded-3xl bg-[#faf4ef] px-[30px] py-[120px] max-lg:py-20 max-sm:px-3 max-sm:py-14">
         <div className="lp-reveal mx-auto flex max-w-[640px] flex-col items-center gap-6 text-center">
-          <WarmPill>Why Klux</WarmPill>
+          <WarmPill>Who it&apos;s for</WarmPill>
           <ScrollLetters
             as="h2"
             className="font-display text-[clamp(38px,4.6vw,60px)] leading-[1.2] font-semibold"
-            text="Brands switch to Klux for this"
+            text="Built for every kind of brand"
           />
           <p className="max-w-[572px] text-[18px] leading-[1.7] text-[#576470]">
-            Posting, replying and running ads every day, without hiring a designer or a social media
-            manager.
+            From a single shop to a roster of client brands, Klux handles the design, posting, replies
+            and ads.
           </p>
         </div>
 
         <div className="mx-auto mt-20 grid max-w-[1280px] grid-cols-1 gap-6 max-lg:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Row 1: wide review · stat · small text card */}
+          {/* Row 1: wide card with review · colour-wash card · small text card */}
           <div className={`${card} flex min-h-[349px] flex-col sm:col-span-2`}>
-            <QuoteMark />
-            <p className="mt-6 text-[16px] leading-[1.7] font-medium">{quote.quote}</p>
+            <h3 className={audienceTitle}>Social media managers</h3>
+            <p className="mt-3 text-[16px] leading-[1.7] text-[#576470]">
+              Handling posting, replies and reporting from one place.
+            </p>
+            <p className="mt-6 text-[16px] leading-[1.7] font-medium">&ldquo;{quote.quote}&rdquo;</p>
             <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
               <div className="flex items-center gap-4">
                 <Initials name={quote.name} />
@@ -88,24 +90,23 @@ export function ResultsBento() {
 
           <StatCard
             className="min-h-[349px]"
-            value="24/7"
-            label="Replies to DMs and comments, nights and weekends included."
+            value="Small business owners"
+            label="Who need ads and posts without a designer."
             wash="radial-gradient(60% 70% at 70% 10%, #ff5a3c 0%, rgba(255,90,60,0) 70%), radial-gradient(50% 60% at 25% 20%, #ffb347 0%, rgba(255,179,71,0) 70%), radial-gradient(60% 60% at 80% 50%, #ff3d6e 0%, rgba(255,61,110,0) 70%)"
           />
 
           <div className={`${card} flex min-h-[349px] flex-col`}>
-            <QuoteMark />
-            <div className="font-display mt-6 text-[48px] leading-none font-semibold tracking-[-.02em]">21</div>
+            <h3 className={audienceTitle}>E-commerce stores</h3>
             <p className="mt-3 text-[16px] leading-[1.7] font-medium">
-              designs from one Creative Studio prompt, each with its own caption and copy.
+              Running product ads across many channels.
             </p>
           </div>
 
-          {/* Row 2: stat · image · wide photo card */}
+          {/* Row 2: colour-wash card · captioned image · wide photo card */}
           <StatCard
             className="min-h-[446px]"
-            value="10"
-            label="Social and ad platforms from one login, from Instagram and TikTok to Meta and Google Ads."
+            value="Agencies"
+            label="Managing many client brands from one account."
             wash="radial-gradient(55% 60% at 30% 15%, #f0a6ff 0%, rgba(240,166,255,0) 70%), radial-gradient(60% 60% at 75% 30%, #b79bff 0%, rgba(183,155,255,0) 70%), radial-gradient(50% 50% at 45% 55%, #ffc6e3 0%, rgba(255,198,227,0) 70%)"
           />
 
@@ -117,6 +118,13 @@ export function ResultsBento() {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 302px"
               className="object-cover"
             />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-black/75" />
+            <div className="absolute inset-x-0 bottom-0 px-[30px] pb-8 text-white max-sm:p-6">
+              <h3 className={audienceTitle}>Creators and coaches</h3>
+              <p className="mt-3 text-[16px] leading-[1.7] text-white/85">
+                Who promote offers, courses and launches.
+              </p>
+            </div>
           </div>
 
           <div className={`${card} flex min-h-[446px] flex-col justify-end sm:col-span-2`}>
@@ -125,12 +133,9 @@ export function ResultsBento() {
               <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-white" />
             </div>
             <div className="relative">
-              <h3 className="font-display text-[24px] leading-[1.4] font-medium tracking-[-.02em]">
-                One payment. No monthly bills.
-              </h3>
+              <h3 className={audienceTitle}>Restaurants, salons, gyms and local services</h3>
               <p className="mt-3 max-w-[480px] text-[16px] leading-[1.7] text-[#576470]">
-                Replace your design tool, scheduler, inbox tool, link-in-bio and ad creative tool with
-                one lifetime deal.
+                That want steady content and local ads.
               </p>
               <RollButton href="#deal" className="mt-6">
                 Get lifetime access

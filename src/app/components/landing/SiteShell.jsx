@@ -19,7 +19,7 @@ export function PageHeader({ label, title, subtitle }) {
   return (
     <div className="mx-auto flex max-w-[760px] flex-col items-center gap-6 px-6 pt-10 text-center max-sm:pt-4">
       <WarmPill>{label}</WarmPill>
-      <h1 className="font-display text-[clamp(38px,5vw,64px)] leading-[1.15] font-semibold">{title}</h1>
+      <h1 className="font-display text-[clamp(38px,5vw,64px)] leading-[1.15] font-semibold text-balance">{title}</h1>
       {subtitle && <p className="max-w-[560px] text-[18px] leading-[1.7] text-[#576470]">{subtitle}</p>}
     </div>
   );

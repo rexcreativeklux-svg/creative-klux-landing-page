@@ -5,11 +5,31 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { ButtonLink, LogoMark } from "./ui";
 import { LOGIN_URL, NAV_LINKS } from "./content";
+import { NavMenu } from "./NavMenu";
+import { USE_CASES, USE_CASES_PATH } from "./useCaseData";
+import { INDUSTRIES, INDUSTRIES_PATH } from "./industries";
+
+const MENUS = {
+  "use-cases": {
+    items: USE_CASES,
+    path: USE_CASES_PATH,
+    footer: "One AI for your ads, posts and customers.",
+    cta: "See all use cases",
+  },
+  industries: {
+    items: INDUSTRIES,
+    path: INDUSTRIES_PATH,
+    columns: 3,
+    width: 1080,
+    footer: "Whatever you sell, Klux makes the ads for it.",
+    cta: "See all industries",
+  },
+};
 
 // Sticky header. A zero-height sticky layer, so it takes no space: at the top
 // of the page the nav sits exactly where it did inside the hero card; once the
 // page scrolls it becomes a frosted white pill pinned to the top of the screen.
-// Below 860px the links fold into a menu button. `solid` keeps the pill form
+// Below 1180px the links fold into a menu button. `solid` keeps the pill form
 // from the start, for pages with no hero underneath.
 export default function StickyNav({ solid: alwaysSolid = false }) {
   const [scrolled, setScrolled] = useState(false);
@@ -45,17 +65,21 @@ export default function StickyNav({ solid: alwaysSolid = false }) {
             <LogoMark className="shadow-[0_6px_16px_rgba(20,71,230,.35)] max-sm:!h-[34px] max-sm:!w-[34px]" />
             <span className="font-display truncate text-[21px] font-bold max-[420px]:text-[18px] max-[340px]:hidden">Creativeklux</span>
           </Link>
-          <div className="flex gap-8 text-[15px] font-medium max-[860px]:hidden">
-            {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="text-[#0b1220] hover:text-[#1447e6]">
-                {l.label}
-              </a>
-            ))}
+          <div className="flex gap-7 text-[15px] font-medium max-[1179px]:hidden">
+            {NAV_LINKS.map((l) =>
+              l.menu ? (
+                <NavMenu key={l.href} label={l.label} {...MENUS[l.menu]} />
+              ) : (
+                <a key={l.href} href={l.href} className="text-[#0b1220] hover:text-[#1447e6]">
+                  {l.label}
+                </a>
+              )
+            )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <a
               href={LOGIN_URL}
-              className="px-3 py-2.5 text-[15px] font-semibold text-[#0b1220] hover:text-[#1447e6] max-[860px]:hidden"
+              className="px-3 py-2.5 text-[15px] font-semibold text-[#0b1220] hover:text-[#1447e6] max-[1179px]:hidden"
             >
               Log in
             </a>
@@ -68,7 +92,7 @@ export default function StickyNav({ solid: alwaysSolid = false }) {
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="flex h-10 w-10 cursor-pointer max-sm:-mr-1 max-sm:h-9 max-sm:w-9 items-center justify-center rounded-full text-[#0b1220] hover:bg-black/5 min-[861px]:hidden"
+              className="flex h-10 w-10 cursor-pointer max-sm:-mr-1 max-sm:h-9 max-sm:w-9 items-center justify-center rounded-full text-[#0b1220] hover:bg-black/5 min-[1180px]:hidden"
             >
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -76,7 +100,7 @@ export default function StickyNav({ solid: alwaysSolid = false }) {
         </nav>
 
         {open && (
-          <div className="flex flex-col border-t border-[#ededed] pt-2 pb-4 min-[861px]:hidden">
+          <div className="flex flex-col border-t border-[#ededed] pt-2 pb-4 min-[1180px]:hidden">
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
