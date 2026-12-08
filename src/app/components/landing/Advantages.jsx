@@ -1,5 +1,74 @@
 import Image from "next/image";
 import { ButtonLink, LogoMark, Pill, SectionTitle } from "./ui";
+import { ArrowRightIcon, BrandIcon, CheckIcon } from "./icons";
+
+// The jobs Klux takes off your plate, each one written in the language of the
+// role it replaces.
+const ROLES = [
+  {
+    title: "Media Buyer",
+    icons: ["facebook", "instagram", "google"],
+    body: "Runs your Facebook, Instagram and Google ads from one campaign.",
+    points: ["Every network launched at once", "Budgets with bid caps", "Stalled campaigns flagged"],
+  },
+  {
+    title: "Account Manager",
+    icons: ["whatsapp", "instagram", "facebook", "telegram"],
+    body: "Keeps every customer answered and every lead moving.",
+    points: ["Every DM replied in seconds", "A profile for every contact", "Hot customers flagged for you"],
+  },
+  {
+    title: "Marketing Analyst",
+    icons: ["meta", "google", "tiktok"],
+    body: "Turns every post and ad into numbers you can read.",
+    points: ["Results against last period", "Clicks, CTR and conversions", "Best time to post, worked out"],
+  },
+  {
+    title: "Social Media Manager",
+    icons: ["instagram", "linkedin", "tiktok", "x"],
+    body: "Keeps every channel posting, on brand and on schedule.",
+    points: ["Creatives made for you", "A full content calendar", "Captions and hashtags written"],
+  },
+  {
+    title: "Marketing Strategist",
+    icons: ["meta", "google", "youtube"],
+    body: "Checks the work before the money goes out.",
+    points: ["An Ad Score for every creative", "Policy checks before launch", "SmartLinks that show what sells"],
+  },
+];
+
+function RoleCard({ title, icons, body, points }) {
+  return (
+    <article className="lp-reveal lp-lift flex flex-col rounded-[26px] bg-[#f7f3ee] p-[22px] sm:last:col-span-2 lg:col-span-2 lg:[&:nth-child(4)]:col-start-2">
+      <div className="flex gap-1.5">
+        {icons.map((name) => (
+          <span key={name} className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white">
+            <BrandIcon name={name} size={16} />
+          </span>
+        ))}
+      </div>
+      <h3 className="font-display mt-5 text-[22px] font-bold">{title}</h3>
+      <p className="mt-1.5 text-[15px] leading-[1.6] text-[#475569]">{body}</p>
+      <ul className="mt-5 flex flex-col gap-2.5">
+        {points.map((pt) => (
+          <li key={pt} className="flex items-center gap-2.5 text-[14px] font-medium text-[#0b1220]">
+            <CheckIcon size={18} />
+            {pt}
+          </li>
+        ))}
+      </ul>
+      <a
+        href="#features"
+        className="group mt-6 inline-flex items-center gap-1.5 self-start text-[14px] font-semibold text-[#1447e6]"
+      >
+        See how it works
+        <span className="transition-transform duration-200 group-hover:translate-x-1">
+          <ArrowRightIcon size={14} color="#1447e6" />
+        </span>
+      </a>
+    </article>
+  );
+}
 
 function Card({ title, body, children }) {
   return (
@@ -30,7 +99,7 @@ export function RealResults() {
       <div className="mx-auto max-w-[1180px]">
         <div className="lp-reveal flex flex-wrap items-end justify-between gap-[30px]">
           <div>
-            <Pill>Benefit</Pill>
+            <Pill>Why Klux</Pill>
             <SectionTitle className="mt-4 max-w-[640px]">Designed to deliver real results</SectionTitle>
           </div>
           <p className="max-w-[380px] text-[16.5px] leading-[1.6] text-[#475569]">
@@ -96,6 +165,21 @@ export function RealResults() {
               </div>
             </div>
           </Card>
+        </div>
+
+        <div className="lp-reveal mt-20 flex flex-wrap items-end justify-between gap-[30px] max-sm:mt-14">
+          <h3 className="font-display max-w-[560px] text-[clamp(28px,3vw,38px)] leading-[1.15] font-semibold">
+            One AI, the whole marketing team
+          </h3>
+          <p className="max-w-[380px] text-[16.5px] leading-[1.6] text-[#475569]">
+            Klux covers the jobs you'd otherwise hire for, from buying ads to answering customers.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {ROLES.map((r) => (
+            <RoleCard key={r.title} {...r} />
+          ))}
         </div>
       </div>
     </section>

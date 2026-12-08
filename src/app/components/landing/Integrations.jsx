@@ -2,20 +2,25 @@ import Image from "next/image";
 import { BrandIcon } from "./icons";
 import { SectionTitle } from "./ui";
 
-// Brand-coloured tiles orbiting the Klux hub. `left`/`top` are percentages of
-// the hub area and match the endpoints of the dashed connector lines below.
+// Brand-coloured tiles fanned out in a wide arc on each side of the Klux hub.
+// `left`/`top` are percentages of the hub area; the dashed connector lines are
+// derived from them, so moving a node moves its line too.
 const NODES = [
-  { icon: "facebook", left: 12, top: 16, bg: "#1877f2", size: 36 },
-  { icon: "x", left: 28, top: 10, bg: "#0b0b0b", size: 30, delay: -2 },
-  { icon: "linkedin", left: 24, top: 50, bg: "#0a66c2", size: 48, delay: -4 },
-  { icon: "instagram", left: 12, top: 72, bg: "linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)", size: 36, delay: -1 },
-  { icon: "tiktok", left: 28, top: 88, bg: "#0b0b0b", size: 34, delay: -3 },
-  { icon: "youtube", left: 88, top: 16, bg: "#fff", size: 40, delay: -2.5, brand: true },
-  { icon: "meta", left: 72, top: 10, bg: "#0467df", size: 38, delay: -0.5 },
-  { icon: "whatsapp", left: 76, top: 50, bg: "#25d366", size: 36, delay: -3.5 },
-  { icon: "pinterest", left: 88, top: 72, bg: "#e60023", size: 36, delay: -1.5 },
-  { icon: "telegram", left: 72, top: 88, bg: "#26a5e4", size: 34, delay: -4.5 },
+  { icon: "x", left: 27, top: 9, bg: "#0b0b0b", size: 30, delay: -2 },
+  { icon: "facebook", left: 12, top: 26, bg: "#1877f2", size: 36 },
+  { icon: "linkedin", left: 4, top: 50, bg: "#0a66c2", size: 48, delay: -4 },
+  { icon: "instagram", left: 12, top: 74, bg: "linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)", size: 36, delay: -1 },
+  { icon: "tiktok", left: 27, top: 91, bg: "#0b0b0b", size: 34, delay: -3 },
+  { icon: "meta", left: 73, top: 9, bg: "#0467df", size: 38, delay: -0.5 },
+  { icon: "youtube", left: 88, top: 26, bg: "#fff", size: 40, delay: -2.5, brand: true },
+  { icon: "whatsapp", left: 96, top: 50, bg: "#25d366", size: 36, delay: -3.5 },
+  { icon: "pinterest", left: 88, top: 74, bg: "#e60023", size: 36, delay: -1.5 },
+  { icon: "telegram", left: 73, top: 91, bg: "#26a5e4", size: 34, delay: -4.5 },
 ];
+
+// SVG viewBox is VB_W x VB_H, stretched to fill the hub area.
+const VB_W = 1000;
+const VB_H = 420;
 
 function NodeIcon({ n, small }) {
   if (n.icon === "linkedin") {
@@ -27,8 +32,6 @@ function NodeIcon({ n, small }) {
   }
   return <BrandIcon name={n.icon} size={small ? Math.round(n.size * 0.7) : n.size} color={n.brand ? undefined : "#fff"} />;
 }
-
-const LINES = ["160 56", "310 35", "240 175", "160 252", "310 308", "840 56", "690 35", "760 175", "840 252", "690 308"];
 
 export default function Integrations() {
   return (
@@ -46,18 +49,22 @@ export default function Integrations() {
         </p>
       </div>
 
-      <div className="relative mx-auto mt-4 h-[290px] max-w-[1000px] max-sm:hidden">
+      <div className="relative mx-auto mt-10 h-[420px] max-w-[1200px] max-lg:h-[360px] max-sm:hidden">
         <svg
           aria-hidden="true"
           width="100%"
           height="100%"
-          viewBox="0 0 1000 350"
+          viewBox={`0 0 ${VB_W} ${VB_H}`}
           preserveAspectRatio="none"
           className="absolute inset-0 max-[860px]:hidden"
         >
           <g stroke="#9db4ff" strokeWidth="2" fill="none">
-            {LINES.map((end) => (
-              <path key={end} className="lp-dash" d={`M500 175 L${end}`} />
+            {NODES.map((n) => (
+              <path
+                key={n.icon}
+                className="lp-dash"
+                d={`M${VB_W / 2} ${VB_H / 2} L${(n.left / 100) * VB_W} ${(n.top / 100) * VB_H}`}
+              />
             ))}
           </g>
         </svg>
