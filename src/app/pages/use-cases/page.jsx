@@ -1,7 +1,9 @@
+import Link from "next/link";
 import SiteShell, { PageHeader } from "@/app/components/landing/SiteShell";
 import FinalCta from "@/app/components/landing/FinalCta";
 import { RollButton } from "@/app/components/landing/ui";
-import { USE_CASE_GROUPS } from "@/app/components/landing/useCaseData";
+import { ArrowRightIcon } from "@/app/components/landing/icons";
+import { USE_CASE_GROUPS, USE_CASES_PATH } from "@/app/components/landing/useCaseData";
 import { sharedOpenGraph } from "@/app/site";
 
 export const metadata = {
@@ -22,6 +24,15 @@ function UseCaseCard({ id, title, body, icon: Icon }) {
         <h3 className="font-display text-[24px] font-medium tracking-[-.02em]">{title}</h3>
         <p className="text-[16px] leading-[1.7] text-[#576470]">{body}</p>
       </div>
+      <Link
+        href={`${USE_CASES_PATH}/${id}`}
+        className="group mt-auto inline-flex items-center gap-1.5 self-start text-[14px] font-semibold text-[#1447e6]"
+      >
+        See how it works
+        <span className="transition-transform duration-200 group-hover:translate-x-1">
+          <ArrowRightIcon size={14} color="#1447e6" />
+        </span>
+      </Link>
     </article>
   );
 }
@@ -41,6 +52,15 @@ function CopilotCard({ id, title, body, icon: Icon, examples }) {
           <h3 className="font-display text-[24px] font-medium tracking-[-.02em]">{title}</h3>
           <p className="text-[16px] leading-[1.7] text-[#576470]">{body}</p>
         </div>
+        <Link
+          href={`${USE_CASES_PATH}/${id}`}
+          className="group mt-auto inline-flex items-center gap-1.5 self-start text-[14px] font-semibold text-[#1447e6]"
+        >
+          See how it works
+          <span className="transition-transform duration-200 group-hover:translate-x-1">
+            <ArrowRightIcon size={14} color="#1447e6" />
+          </span>
+        </Link>
       </div>
       <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
         {examples.map((ex) => (

@@ -2,8 +2,8 @@ import Link from "next/link";
 import SiteShell, { PageHeader } from "@/app/components/landing/SiteShell";
 import FinalCta from "@/app/components/landing/FinalCta";
 import { RollButton } from "@/app/components/landing/ui";
-import { CheckIcon } from "@/app/components/landing/icons";
-import { INDUSTRIES } from "@/app/components/landing/industries";
+import { ArrowRightIcon, CheckIcon } from "@/app/components/landing/icons";
+import { INDUSTRIES, INDUSTRIES_PATH } from "@/app/components/landing/industries";
 import { USE_CASES, USE_CASES_PATH } from "@/app/components/landing/useCaseData";
 import { sharedOpenGraph } from "@/app/site";
 
@@ -46,7 +46,7 @@ function IndustryCard({ id, title, makes, uses, icon: Icon }) {
           return (
             <Link
               key={u}
-              href={`${USE_CASES_PATH}#${u}`}
+              href={`${USE_CASES_PATH}/${u}`}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#faf4ef] px-3 py-1.5 text-[13px] font-medium text-[#0b1220] hover:bg-[#eef3ff] hover:text-[#1447e6]"
             >
               <UIcon size={14} strokeWidth={2} />
@@ -54,6 +54,17 @@ function IndustryCard({ id, title, makes, uses, icon: Icon }) {
             </Link>
           );
         })}
+      </div>
+      <div className="mt-6 border-t border-[#f0ebe5] pt-5">
+        <Link
+          href={`${INDUSTRIES_PATH}/${id}`}
+          className="group inline-flex items-center gap-1.5 self-start text-[14px] font-semibold text-[#1447e6]"
+        >
+          See how it works
+          <span className="transition-transform duration-200 group-hover:translate-x-1">
+            <ArrowRightIcon size={14} color="#1447e6" />
+          </span>
+        </Link>
       </div>
     </article>
   );
