@@ -5,60 +5,74 @@ import Image from "next/image";
 import { RollButton, WarmPill } from "./ui";
 import { CheckIcon } from "./icons";
 
-// Tab headers follow Promora Home V1 (Campaigns / Insights / Optimization /
-// Intelligence); the copy describes what the Creativeklux app actually does.
+// One tab per marketing role Klux takes on; the copy describes what the
+// Creativeklux app actually does in that role.
 const TABS = [
   {
-    label: "Campaigns",
-    blurb: "Launch ad campaigns in minutes with AI",
-    title: "Launches campaigns on every network at once",
+    label: "Media Buyer",
+    blurb: "Runs your ads on every network",
+    title: "Runs all your ads from one campaign",
     body: "Build one campaign for Facebook, Instagram and Google. Pick locations, ages, interests and keywords, set a daily or lifetime budget, and drop in creatives made in Creative Studio. New campaigns wait, paused, until you say go.",
     points: [
-      "Facebook, Instagram Feed & Stories and Google",
+      "Every network launched at once",
       "Daily or lifetime budgets with bid caps",
-      "Starts paused until you confirm",
+      "Stalled campaigns flagged",
     ],
     image: { src: "/images/landing/creative-studio.jpg", w: 2000, h: 1118, alt: "Creative Studio generating ad creatives for a campaign" },
     bg: "linear-gradient(135deg,#cfdcff,#eef2ff 55%,#f3e4ff)",
   },
   {
-    label: "Insights",
-    blurb: "Track every view, click and conversion",
-    title: "Shows what every post and ad really did",
-    body: "Spend, reach, clicks, CTR, CPC and conversions for every campaign, compared with the previous 7, 30 or 90 days. Views, likes, comments, shares and link clicks for every post, with the best time to post worked out from your own results.",
+    label: "Account Manager",
+    blurb: "Answers every customer, fast",
+    title: "Keeps every customer answered and every lead moving",
+    body: "Smart Inbox replies to DMs and comments in seconds, in your voice, and builds a profile for everyone who messages you: what they want, their likely value and where they came from. Money questions go to you.",
     points: [
-      "Every campaign against the previous period",
-      "Post results per network",
-      "Best time to post, from your own data",
+      "Every DM replied in seconds",
+      "A profile for every contact",
+      "Hot customers flagged for you",
+    ],
+    image: { src: "/images/landing/smart-inbox.jpg", w: 2000, h: 1250, alt: "Smart Inbox conversation with the customer profile panel" },
+    bg: "linear-gradient(135deg,#ffd6ec,#fff0f7 55%,#fff0b8)",
+  },
+  {
+    label: "Marketing Analyst",
+    blurb: "Turns results into plain numbers",
+    title: "Turns every post and ad into numbers you can read",
+    body: "Spend, reach, clicks, CTR, CPC and conversions for every campaign, compared with the previous 7, 30 or 90 days. Views, likes, comments, shares and link clicks for every post, so you know what to make more of.",
+    points: [
+      "Results against last period",
+      "Clicks, CTR and conversions",
+      "Best time to post, worked out",
     ],
     image: { src: "/images/landing/dashboard-home.jpg", w: 2200, h: 1543, alt: "Home dashboard with engagement, followers and campaign results" },
     bg: "linear-gradient(135deg,#fff0b8,#fff8e0 55%,#ffd6ec)",
   },
   {
-    label: "Optimization",
-    blurb: "Fix weak ads before they cost you",
-    title: "Scores your ads before you spend more",
-    body: "Ad Intelligence gives every creative an Ad Score, checks ads against Meta, Google, LinkedIn, TikTok and X ad policies before they go out, and flags live campaigns that aren't getting impressions, so budget goes to what can work.",
+    label: "Social Media Manager",
+    blurb: "Keeps every channel posting",
+    title: "Keeps every channel posting, on brand and on schedule",
+    body: "Klux designs your posts, ads, stories and videos in your brand colours, writes the captions and hashtags, and publishes them to Instagram, LinkedIn, TikTok and X on a calendar you can see at a glance.",
+    points: [
+      "Creatives made for you",
+      "A full content calendar",
+      "Captions and hashtags written",
+    ],
+    image: { src: "/images/social-creatives-image.png", w: 1080, h: 1125, alt: "Instagram and video posts made by Klux for a car dealer" },
+    bg: "linear-gradient(135deg,#dbe6ff,#eef2ff 55%,#ffd6ec)",
+    bare: true,
+  },
+  {
+    label: "Marketing Strategist",
+    blurb: "Checks the work before you spend",
+    title: "Checks the work before the money goes out",
+    body: "Ad Intelligence gives every creative an Ad Score and checks it against Meta, Google, LinkedIn, TikTok and X ad policies before it goes out. SmartLinks then show which posts and ads bring in paying customers.",
     points: [
       "An Ad Score for every creative",
-      "Policy checks before you publish",
-      "Alerts for campaigns that stall",
+      "Policy checks before launch",
+      "SmartLinks that show what sells",
     ],
     image: { src: "/images/ad-intelligence-image.webp", w: 1300, h: 1360, alt: "Ad creatives with Ad Scores, engagement rate and key insights" },
     bg: "linear-gradient(135deg,#c9f2de,#ecfbf3 55%,#dbe6ff)",
-  },
-  {
-    label: "Intelligence",
-    blurb: "Know the customer behind every DM",
-    title: "Turns every conversation into a customer profile",
-    body: "Smart Inbox builds a profile for everyone who messages you: what they want, their likely value, where they came from and an AI summary. Tag them, add notes, move them from New to Hot customer to Customer, and see which SmartLinks bring buyers.",
-    points: [
-      "Wants, likely value and source for every contact",
-      "Stages from New to Customer",
-      "Customers and value per SmartLink",
-    ],
-    image: { src: "/images/landing/smart-inbox.jpg", w: 2000, h: 1250, alt: "Smart Inbox conversation with the customer profile panel" },
-    bg: "linear-gradient(135deg,#ffd6ec,#fff0f7 55%,#fff0b8)",
   },
 ];
 
@@ -77,10 +91,10 @@ export default function FeatureTabs() {
         <div className="lp-reveal mx-auto flex max-w-[680px] flex-col items-center gap-6 text-center">
           <WarmPill>Benefits</WarmPill>
           <h2 className="font-display text-[clamp(38px,4.6vw,60px)] leading-[1.2] font-semibold">
-            AI-powered campaigns that grow with you
+            One AI, the whole marketing team
           </h2>
           <p className="max-w-[552px] text-[18px] leading-[1.7] text-[#576470]">
-            Launch campaigns in minutes, see what every post and ad really did, and know the customer behind every message.
+            Klux covers the jobs you&apos;d otherwise hire for, from buying ads and reading the numbers to posting every day and answering customers.
           </p>
         </div>
 
@@ -88,7 +102,7 @@ export default function FeatureTabs() {
           {/* Phones: a swipeable row of pills (titles only) */}
           <div
             role="tablist"
-            className="grid grid-cols-4 max-lg:grid-cols-2 max-sm:-mx-4 max-sm:flex max-sm:gap-2 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[scrollbar-width:none]"
+            className="grid grid-cols-5 max-lg:grid-cols-3 max-sm:-mx-4 max-sm:flex max-sm:gap-2 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[scrollbar-width:none]"
           >
             {TABS.map((t, i) => (
               <button
@@ -97,7 +111,7 @@ export default function FeatureTabs() {
                 role="tab"
                 aria-selected={i === active}
                 onClick={() => setActive(i)}
-                className="flex cursor-pointer flex-col items-start justify-start rounded-t-3xl px-8 pt-8 pb-6 text-left transition-colors duration-300 max-lg:rounded-3xl max-lg:p-6 max-sm:shrink-0 max-sm:rounded-full max-sm:px-5 max-sm:py-2.5"
+                className="flex cursor-pointer flex-col items-start justify-start rounded-t-3xl px-7 pt-8 pb-6 text-left transition-colors duration-300 max-lg:rounded-3xl max-lg:p-6 max-sm:shrink-0 max-sm:rounded-full max-sm:px-5 max-sm:py-2.5"
                 style={{ background: i === active ? PANEL : "transparent" }}
               >
                 <div className="font-display text-[20px] font-medium tracking-[-.02em] max-sm:text-[16px]">{t.label}</div>
@@ -142,7 +156,7 @@ export default function FeatureTabs() {
                 width={tab.image.w}
                 height={tab.image.h}
                 sizes="(max-width: 900px) 100vw, 452px"
-                className="block w-full rounded-xl shadow-[0_24px_50px_rgba(20,40,90,.18)]"
+                className={tab.bare ? "block h-full w-auto object-contain drop-shadow-[0_24px_40px_rgba(20,40,90,.18)]" : "block w-full rounded-xl shadow-[0_24px_50px_rgba(20,40,90,.18)]"}
               />
             </div>
           </div>
