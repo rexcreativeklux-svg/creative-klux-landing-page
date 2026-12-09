@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 
 // A nav item that opens a panel of links on hover or click (Use cases,
 // Industries). Each item is { id, title, short, icon } and links to its
-// section on `path`. Only one menu is open at a time: opening one tells the
+// own page under `path`. Only one menu is open at a time: opening one tells the
 // others to close.
 export function NavMenu({ label, items, path, columns = 2, width = 900, footer, cta }) {
   const [open, setOpen] = useState(false);
@@ -74,7 +74,7 @@ export function NavMenu({ label, items, path, columns = 2, width = 900, footer, 
             {items.map(({ id, title, short, icon: Icon }) => (
               <li key={id}>
                 <Link
-                  href={`${path}#${id}`}
+                  href={`${path}/${id}`}
                   onClick={() => setOpen(false)}
                   className="group flex items-center gap-3.5 rounded-2xl p-3 hover:bg-[#faf4ef]"
                 >

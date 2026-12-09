@@ -26,7 +26,9 @@ const FAQS = [
   },
 ];
 
-export default function Faq() {
+// `items`, `title` and `subtitle` let a subpage show its own questions;
+// without them it shows the lifetime-deal FAQ.
+export default function Faq({ items = FAQS, title = "Frequently asked questions", subtitle = "Everything about the lifetime deal and how Klux works." }) {
   const [open, setOpen] = useState(0);
 
   return (
@@ -34,13 +36,13 @@ export default function Faq() {
       <div className="mx-auto max-w-[760px]">
         <div className="lp-reveal text-center">
           <Pill>FAQ</Pill>
-          <h2 className="font-display mt-4 text-[clamp(36px,4.4vw,56px)] leading-none font-bold">Frequently asked questions</h2>
+          <h2 className="font-display mt-4 text-[clamp(36px,4.4vw,56px)] leading-none font-bold">{title}</h2>
           <p className="mx-auto mt-3.5 max-w-[520px] text-[16.5px] leading-[1.6] text-[#475569]">
-            Everything about the lifetime deal and how Klux works.
+            {subtitle}
           </p>
         </div>
         <div className="mt-[34px] flex flex-col gap-3">
-          {FAQS.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i;
             return (
               <div key={f.q} className="rounded-[18px] bg-[#f7f3ee] px-[22px] py-5">
