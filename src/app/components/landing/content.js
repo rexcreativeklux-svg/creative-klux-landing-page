@@ -3,6 +3,7 @@
 
 export const LOGIN_URL = "https://app.creativeklux.com/";
 export const SUPPORT_EMAIL = "support@creativeklux.com";
+export const API_DOCS_URL = "https://api.creativeklux.com/docs";
 
 // Demo video (also used by the old AIFunnelSection)
 export const DEMO_YOUTUBE_ID = "uk7Dq7j-jX0";

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { BrandIcon } from "./icons";
 import { SectionTitle } from "./ui";
+import { API_DOCS_URL } from "./content";
+import { ArrowRight } from "lucide-react";
 
 // Brand-coloured tiles fanned out in a wide arc on each side of the Klux hub.
 // `left`/`top` are percentages of the hub area; the dashed connector lines are
@@ -111,6 +113,16 @@ export default function Integrations() {
           ))}
         </div>
       </div>
+
+      <p className="mt-10 text-center text-[15px] text-[#475569]">
+        Building your own integration?{" "}
+        <a
+          href={API_DOCS_URL}
+          className="inline-flex items-center gap-1 font-semibold text-[#1447e6] hover:text-[#0b1220]"
+        >
+          Read the API docs <ArrowRight size={16} />
+        </a>
+      </p>
     </section>
   );
 }

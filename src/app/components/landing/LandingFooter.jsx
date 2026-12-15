@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandIcon } from "./icons";
 import { LogoMark } from "./ui";
 import FooterSignup from "./FooterSignup";
-import { LOGIN_URL, SUPPORT_EMAIL } from "./content";
+import { API_DOCS_URL, LOGIN_URL, SUPPORT_EMAIL } from "./content";
 
 // Layout after Promora Home V1's footer: brand + sign-up on the left, link
 // columns and a bottom bar on the right, and a giant wordmark underneath whose
@@ -15,6 +15,7 @@ const COLUMNS = [
       { label: "Creatives", href: "/#creatives" },
       { label: "Integrations", href: "/#integrations" },
       { label: "Pricing", href: "/pages/pricing" },
+      { label: "API docs", href: API_DOCS_URL },
     ],
   },
   {
