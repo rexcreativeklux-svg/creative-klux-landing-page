@@ -2,9 +2,10 @@
 import "./globals.css";
 import Hero from "./components/landing/Hero";
 import { PlatformMarquee } from "./components/landing/Platforms";
+import FeatureTabs from "./components/landing/FeatureTabs";
 import HowKluxWorks from "./components/landing/HowKluxWorks";
 import ReplacesTools from "./components/landing/ReplacesTools";
-import { OneDashboard, FeatureStack } from "./components/landing/Showcase";
+import { OneDashboard } from "./components/landing/Showcase";
 import { RealResults, FloatingStatement } from "./components/landing/Advantages";
 import CreativesMarquee from "./components/landing/CreativesMarquee";
 import UseCases from "./components/landing/UseCases";
@@ -78,9 +79,9 @@ export default function Home() {
       <main>
         <PlatformMarquee />
         <ReplacesTools />
-        <HowKluxWorks />
+        <FeatureTabs />
         <OneDashboard />
-        <FeatureStack />
+        <HowKluxWorks />
         <RealResults />
         <FloatingStatement />
         <CreativesMarquee />

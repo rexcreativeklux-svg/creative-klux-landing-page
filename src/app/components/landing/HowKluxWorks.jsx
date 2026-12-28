@@ -202,7 +202,7 @@ export default function HowKluxWorks() {
   }, []);
 
   return (
-    <section id="features" className="scroll-mt-6 px-3">
+    <section id="how-klux-works" className="scroll-mt-6 px-3">
       <div className="mx-auto max-w-[1376px] rounded-[36px] bg-[#0b1220] px-[30px] pt-[110px] pb-[120px] max-lg:pt-20 max-sm:rounded-3xl max-sm:px-3 max-sm:pt-14 max-sm:pb-14">
         <div className="mx-auto max-w-[760px] text-center">
           <div className="text-[14px] font-medium text-[#8ea2c8]">How Klux works</div>
