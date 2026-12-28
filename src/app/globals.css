@@ -284,3 +284,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   .m-btn, .m-btn::before, .m-btn svg { transition: none !important; }
   #m-progress { display: none; }
 }
+
+/* How Klux works: the card underneath shrinks and dims as the next covers it */
+.hk-card > div {
+  transform-origin: 50% 0;
+  transition: scale .2s linear, filter .2s linear;
+  scale: calc(1 - var(--hk-p, 0) * .05);
+  filter: brightness(calc(1 - var(--hk-p, 0) * .28));
+}

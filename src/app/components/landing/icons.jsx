@@ -73,11 +73,11 @@ export function SparkleIcon({ size = 14 }) {
   );
 }
 
-export function CheckIcon({ size = 24 }) {
+export function CheckIcon({ size = 24, fill = "#0b1220", tick = "#fff" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="12" cy="12" r="11" fill="#0b1220" />
-      <path d="M7.5 12.2l3 3 6-6.2" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="11" fill={fill} />
+      <path d="M7.5 12.2l3 3 6-6.2" stroke={tick} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
