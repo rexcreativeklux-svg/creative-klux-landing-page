@@ -18,7 +18,8 @@ const TABS = [
       "Daily or lifetime budgets with bid caps",
       "Stalled campaigns flagged",
     ],
-    image: { src: "/images/landing/creative-studio.jpg", w: 2000, h: 1118, alt: "Creative Studio generating ad creatives for a campaign" },
+    image: { src: "/images/landing/feature-media-buyer.webp", w: 2100, h: 1736, alt: "One Black Friday campaign set up for Facebook, Instagram and Google, with audience, keywords, budget, bid cap and creatives, launched on every network, plus a stalled campaign alert" },
+    bare: true,
     bg: "linear-gradient(135deg,#cfdcff,#eef2ff 55%,#f3e4ff)",
   },
   {
@@ -31,7 +32,8 @@ const TABS = [
       "A profile for every contact",
       "Hot customers flagged for you",
     ],
-    image: { src: "/images/landing/smart-inbox.jpg", w: 2000, h: 1250, alt: "Smart Inbox conversation with the customer profile panel" },
+    image: { src: "/images/landing/feature-account-manager.webp", w: 2100, h: 1736, alt: "Smart Inbox answering an Instagram DM in seconds, pausing a price question for approval, and the customer profile with likely value and where they came from" },
+    bare: true,
     bg: "linear-gradient(135deg,#ffd6ec,#fff0f7 55%,#fff0b8)",
   },
   {
@@ -44,7 +46,8 @@ const TABS = [
       "Clicks, CTR and conversions",
       "Best time to post, worked out",
     ],
-    image: { src: "/images/landing/dashboard-home.jpg", w: 2200, h: 1543, alt: "Home dashboard with engagement, followers and campaign results" },
+    image: { src: "/images/landing/feature-marketing-analyst.webp", w: 2100, h: 1736, alt: "Campaign results against the previous 30 days: spend, reach, clicks, CTR, CPC and conversions, the top post with its stats, and the best time to post" },
+    bare: true,
     bg: "linear-gradient(135deg,#fff0b8,#fff8e0 55%,#ffd6ec)",
   },
   {
@@ -57,7 +60,7 @@ const TABS = [
       "A full content calendar",
       "Captions and hashtags written",
     ],
-    image: { src: "/images/social-creatives-image.png", w: 1080, h: 1125, alt: "Instagram and video posts made by Klux for a car dealer" },
+    image: { src: "/images/landing/feature-social-media-manager.webp", w: 2100, h: 1736, alt: "A content calendar filled with on-brand creatives and an Instagram post with the caption and hashtags written by Klux" },
     bg: "linear-gradient(135deg,#dbe6ff,#eef2ff 55%,#ffd6ec)",
     bare: true,
   },
@@ -71,7 +74,8 @@ const TABS = [
       "Policy checks before launch",
       "SmartLinks that show what sells",
     ],
-    image: { src: "/images/ad-intelligence-image.webp", w: 1300, h: 1360, alt: "Ad creatives with Ad Scores, engagement rate and key insights" },
+    image: { src: "/images/landing/feature-marketing-strategist.webp", w: 2100, h: 1736, alt: "A fitness ad with an Ad Score of 92, a policy check across Meta, Google, LinkedIn, TikTok and X with one suggested fix, and a SmartLink showing customers and revenue" },
+    bare: true,
     bg: "linear-gradient(135deg,#c9f2de,#ecfbf3 55%,#dbe6ff)",
   },
 ];
@@ -156,7 +160,7 @@ export default function FeatureTabs() {
                 width={tab.image.w}
                 height={tab.image.h}
                 sizes="(max-width: 900px) 100vw, 452px"
-                className={tab.bare ? "block h-full w-auto object-contain drop-shadow-[0_24px_40px_rgba(20,40,90,.18)]" : "block w-full rounded-xl shadow-[0_24px_50px_rgba(20,40,90,.18)]"}
+                className={tab.bare ? "block h-auto w-full object-contain" : "block w-full rounded-xl shadow-[0_24px_50px_rgba(20,40,90,.18)]"}
               />
             </div>
           </div>
