@@ -3,6 +3,7 @@ import "./globals.css";
 import Hero from "./components/landing/Hero";
 import { PlatformMarquee, AboutStatement } from "./components/landing/Platforms";
 import FeatureTabs from "./components/landing/FeatureTabs";
+import ReplacesTools from "./components/landing/ReplacesTools";
 import { OneDashboard, FeatureStack } from "./components/landing/Showcase";
 import { RealResults, FloatingStatement } from "./components/landing/Advantages";
 import CreativesMarquee from "./components/landing/CreativesMarquee";
@@ -76,6 +77,7 @@ export default function Home() {
       <main>
         <PlatformMarquee />
         <AboutStatement />
+        <ReplacesTools />
         <FeatureTabs />
         <OneDashboard />
         <FeatureStack />

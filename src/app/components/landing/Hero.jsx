@@ -70,7 +70,7 @@ export default function Hero() {
           <div className="relative z-[2] mx-auto max-w-[900px] py-10 text-center">
             <span className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[14px] font-semibold shadow-[0_6px_20px_rgba(20,71,230,.12)]">
               <span className="lp-shine rounded-full px-3 py-1 text-[12px] font-bold text-white">New</span>
-              New: ads on autopilot, with spend limits you set
+              Ad Guard checks your ads against platform rules before they run
             </span>
             <h1
               aria-label="The AI that runs your social media & ads for you"
@@ -81,8 +81,9 @@ export default function Hero() {
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-[640px] text-[19px] leading-[1.6] text-[#3b4a63]">
-              Klux designs your posts, ads, product photos and videos, publishes on every platform,
-              answers every DM and comment, and puts your ad budget behind what works.
+              Stop getting ads rejected. Stop logging into every app to post. Klux designs your posts
+              and ads, checks them against platform rules, publishes everywhere, answers every DM and
+              comment, and runs your ads.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ButtonLink href="#deal" variant="blue" className="px-[30px] py-[17px] text-[16px] font-bold">
