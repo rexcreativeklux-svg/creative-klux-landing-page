@@ -14,6 +14,7 @@ import Testimonials from "./components/landing/Testimonials";
 import HowItWorks from "./components/landing/HowItWorks";
 import Pricing from "./components/landing/Pricing";
 import Faq from "./components/landing/Faq";
+import DownloadApps from "./components/landing/DownloadApps";
 import FinalCta from "./components/landing/FinalCta";
 import LandingFooter from "./components/landing/LandingFooter";
 import { TIERS } from "./pricing";
@@ -93,6 +94,7 @@ export default function Home() {
         <HowItWorks />
         <Pricing />
         <Faq />
+        <DownloadApps />
         <FinalCta />
       </main>
       <LandingFooter />

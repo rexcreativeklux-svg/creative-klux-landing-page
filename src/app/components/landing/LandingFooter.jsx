@@ -15,6 +15,7 @@ const COLUMNS = [
       { label: "Creatives", href: "/#creatives" },
       { label: "Integrations", href: "/#integrations" },
       { label: "Pricing", href: "/pages/pricing" },
+      { label: "Download apps", href: "/#download" },
       { label: "API docs", href: API_DOCS_URL },
     ],
   },
