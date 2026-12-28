@@ -2,6 +2,7 @@
 import { Geist, Geist_Mono, Poppins, Caveat, Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import NavigationProgress from "./components/NavigationProgress";
+import MotionLayer from "./components/MotionLayer";
 import { Suspense } from "react";
 import Script from "next/script";
 import { SITE_URL } from "./site";
@@ -154,6 +155,9 @@ export default function RootLayout({ children }) {
           <NavigationProgress />
         </Suspense>
         {children}
+        <Suspense fallback={null}>
+          <MotionLayer />
+        </Suspense>
 
         {/* Pixel Code for https://app.woxelo.com/ */}
         <Script

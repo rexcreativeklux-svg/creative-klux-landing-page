@@ -68,7 +68,7 @@ export default function Hero() {
           <div aria-hidden="true" className="h-[58px] max-sm:h-[54px]" />
 
           <div className="relative z-[2] mx-auto max-w-[900px] py-10 text-center">
-            <span className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[14px] font-semibold shadow-[0_6px_20px_rgba(20,71,230,.12)]">
+            <span className="m-hero inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[14px] font-semibold shadow-[0_6px_20px_rgba(20,71,230,.12)]">
               <span className="lp-shine rounded-full px-3 py-1 text-[12px] font-bold text-white">New</span>
               Ad Guard checks your ads against platform rules before they run
             </span>
@@ -80,12 +80,12 @@ export default function Hero() {
                 <LetterReveal parts={HEADLINE} />
               </span>
             </h1>
-            <p className="mx-auto mt-6 max-w-[640px] text-[19px] leading-[1.6] text-[#3b4a63]">
-              Stop getting ads rejected. Stop logging into every app to post. Klux designs your posts
-              and ads, checks them against platform rules, publishes everywhere, answers every DM and
-              comment, and runs your ads.
+            <p className="m-hero mx-auto mt-6 max-w-[640px] text-[19px] leading-[1.6] text-[#3b4a63]" style={{ "--m-d": ".9s" }}>
+              Creativeklux is the AI social media and ads manager for brands without a marketing team.
+              Klux designs your creatives, runs your calendar and your ads, answers your customers and
+              tracks your growth.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <div className="m-hero mt-8 flex flex-wrap justify-center gap-3" style={{ "--m-d": "1.05s" }}>
               <ButtonLink href="#deal" variant="blue" className="px-[30px] py-[17px] text-[16px] font-bold">
                 Get lifetime access
                 <ArrowRightIcon />
@@ -97,14 +97,16 @@ export default function Hero() {
                 Watch 2-min demo
               </DemoVideoButton>
             </div>
-            <div className="mt-[18px] flex flex-wrap justify-center gap-[22px] text-[14px] font-medium text-[#475569]">
+            <div className="m-hero mt-[18px] flex flex-wrap justify-center gap-[22px] text-[14px] font-medium text-[#475569]" style={{ "--m-d": "1.2s" }}>
               <span>✓ One-time payment</span>
               <span>✓ 30-day money-back guarantee</span>
               <span>✓ All future Pro updates</span>
             </div>
           </div>
 
-          <HeroDashboard />
+          <div data-m-scrolltilt>
+            <HeroDashboard />
+          </div>
         </div>
       </header>
     </>

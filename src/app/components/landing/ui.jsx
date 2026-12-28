@@ -64,7 +64,7 @@ export function ButtonLink({ href, variant = "dark", className = "", children, .
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-colors ${variants[variant]} ${className}`}
+      className={`m-btn inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-colors ${variants[variant]} ${className}`}
       {...rest}
     >
       {children}

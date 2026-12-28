@@ -1,7 +1,7 @@
 // app/page.js
 import "./globals.css";
 import Hero from "./components/landing/Hero";
-import { PlatformMarquee, AboutStatement } from "./components/landing/Platforms";
+import { PlatformMarquee } from "./components/landing/Platforms";
 import FeatureTabs from "./components/landing/FeatureTabs";
 import ReplacesTools from "./components/landing/ReplacesTools";
 import { OneDashboard, FeatureStack } from "./components/landing/Showcase";
@@ -77,7 +77,6 @@ export default function Home() {
       <Hero />
       <main>
         <PlatformMarquee />
-        <AboutStatement />
         <ReplacesTools />
         <FeatureTabs />
         <OneDashboard />
