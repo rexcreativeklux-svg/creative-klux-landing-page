@@ -19,6 +19,7 @@ export const NAV_LINKS = [
   { label: "Industries", href: "/pages/industries", menu: "industries" },
   { label: "Creatives", href: "/#creatives" },
   { label: "Integrations", href: "/#integrations" },
+  { label: "Agencies", href: "/#resell" },
   { label: "Pricing", href: "/#deal" },
   { label: "FAQ", href: "/#faq" },
 ];

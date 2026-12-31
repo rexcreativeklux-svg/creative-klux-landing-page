@@ -15,6 +15,8 @@ import Testimonials from "./components/landing/Testimonials";
 import HowItWorks from "./components/landing/HowItWorks";
 import Pricing from "./components/landing/Pricing";
 import Faq from "./components/landing/Faq";
+import PostEverywhere from "./components/landing/PostEverywhere";
+import ResellWhiteLabel from "./components/landing/ResellWhiteLabel";
 import DownloadApps from "./components/landing/DownloadApps";
 import FinalCta from "./components/landing/FinalCta";
 import LandingFooter from "./components/landing/LandingFooter";
@@ -81,6 +83,7 @@ export default function Home() {
         <ReplacesTools />
         <FeatureTabs />
         <OneDashboard />
+        <PostEverywhere />
         <HowKluxWorks />
         <RealResults />
         <FloatingStatement />
@@ -92,6 +95,7 @@ export default function Home() {
         <Analytics />
         <Testimonials />
         <HowItWorks />
+        <ResellWhiteLabel />
         <Pricing />
         <Faq />
         <DownloadApps />

@@ -8,6 +8,44 @@ import { WarmPill } from "./ui";
 // and published to its latest release, so these links always serve the newest build.
 const RELEASES = "https://github.com/rexcreativeklux-svg/creativeklux-native-apps/releases/latest/download";
 
+// Shown until GitHub answers (and if it can't): the newest release when this was written.
+const FALLBACK_VERSION = "v1.0.5";
+const LATEST_API = "https://api.github.com/repos/rexcreativeklux-svg/creativeklux-native-apps/releases/latest";
+
+// Example pushes shown over the app window. Same wording the app sends.
+const PUSHES = [
+  { tone: "#0866FF", title: "Your Reel is live on Facebook", body: "Northline Fitness · Post, Reel and Story published", time: "now", icon: "f" },
+  { tone: "#22c55e", title: "Harbor Coffee Co. paid you $99", body: "Growth plan renewed through Stripe", time: "2m", icon: "$" },
+  { tone: "#f59e0b", title: "A customer needs you", body: "Sarah Mitchell asked about a refund in Smart Inbox", time: "5m", icon: "!" },
+];
+
+function PushCard({ push, className = "", style }) {
+  return (
+    <div
+      className={`flex w-[300px] items-start gap-3 rounded-[18px] bg-white/90 p-3 pr-4 shadow-[0_20px_44px_rgba(11,18,32,.18),0_0_0_1px_rgba(11,18,32,.06)] backdrop-blur-md ${className}`}
+      style={style}
+    >
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#1447e6]">
+        <Image src="/images/landing/klux-mark.png" alt="" width={158} height={166} style={{ width: 19, height: "auto" }} />
+        <span
+          className="absolute -right-1 -bottom-1 flex h-[18px] w-[18px] items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-white"
+          style={{ background: push.tone }}
+        >
+          {push.icon}
+        </span>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="text-[12px] font-medium text-[#6b7686]">Creativeklux</span>
+          <span className="text-[11px] text-[#8a94a6]">{push.time}</span>
+        </span>
+        <span className="block text-[14px] leading-[1.3] font-semibold text-[#0b1220]">{push.title}</span>
+        <span className="block truncate text-[12.5px] text-[#576470]">{push.body}</span>
+      </span>
+    </div>
+  );
+}
+
 const APPS = [
   {
     id: "windows",
@@ -69,6 +107,23 @@ export default function DownloadApps() {
   const [platform, setPlatform] = useState(null);
   useEffect(() => setPlatform(detectPlatform()), []);
 
+  // The version number of the newest release, read from GitHub.
+  const [version, setVersion] = useState(FALLBACK_VERSION);
+  useEffect(() => {
+    let live = true;
+    fetch(LATEST_API, { headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (live && d && typeof d.tag_name === "string" && /^v?\d/.test(d.tag_name)) {
+          setVersion(d.tag_name.startsWith("v") ? d.tag_name : `v${d.tag_name}`);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+
   const primary = APPS.find((a) => a.id === platform);
   const ordered = primary ? [primary, ...APPS.filter((a) => a !== primary)] : APPS;
 
@@ -76,15 +131,44 @@ export default function DownloadApps() {
     <section id="download" className="scroll-mt-6 px-6 py-[90px] max-sm:px-3 max-sm:py-16">
       <div className="mx-auto grid max-w-[1180px] items-center gap-14 lg:grid-cols-[1fr_1.05fr] max-lg:gap-10">
         <div className="lp-reveal min-w-0">
-          <WarmPill>Desktop & mobile apps</WarmPill>
+          <div className="flex flex-wrap items-center gap-3">
+            <WarmPill>Desktop & mobile apps</WarmPill>
+            <a
+              href="https://github.com/rexcreativeklux-svg/creativeklux-native-apps/releases/latest"
+              className="inline-flex items-center gap-2 rounded-full bg-[#eef3ff] px-3 py-1.5 text-[13px] font-semibold text-[#1447e6] hover:text-[#0d34b0]"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="lp-ring absolute inset-0 rounded-full bg-[#22c55e]" />
+                <span className="relative h-2 w-2 rounded-full bg-[#22c55e]" />
+              </span>
+              Latest version {version}
+            </a>
+          </div>
           <h2 className="font-display mt-6 text-[clamp(34px,4.4vw,56px)] leading-[1.1] font-semibold">
             Get Creativeklux on every device
           </h2>
           <p className="mt-5 max-w-[520px] text-[18px] leading-[1.7] text-[#3b4a63]">
             Same account, same brands, same copilot. The apps add what a browser tab can't: push
-            alerts when a customer needs you, creatives saved straight to your phone or Downloads,
-            and on desktop, Klux in your menu bar with a shortcut to open it.
+            notifications the moment something happens, creatives saved straight to your phone or
+            Downloads, and on desktop, Klux in your menu bar with a shortcut to open it.
           </p>
+
+          <ul className="mt-6 grid max-w-[520px] gap-2 text-[15px] text-[#1d2a44] sm:grid-cols-2">
+            {[
+              "A post goes live or fails",
+              "A client pays you",
+              "A customer needs a reply",
+              "A design or video is ready",
+            ].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1447e6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+                  <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                </svg>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[14px] text-[#6b7686]">Push notifications for each of these, on your phone and desktop.</p>
 
           {platform === "ios" && (
             <p className="mt-6 rounded-2xl bg-[#eef3ff] px-5 py-4 text-[15px] leading-[1.6] text-[#1d2a44]">
@@ -142,7 +226,7 @@ export default function DownloadApps() {
           </ul>
         </div>
 
-        <div className="lp-reveal min-w-0">
+        <div data-m-skip className="lp-reveal relative min-w-0 pb-24 max-sm:pb-0">
           <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_30px_80px_rgba(20,71,230,.18),0_0_0_1px_#e3e8f2]">
             <div className="flex items-center gap-2 border-b border-[#eef1f6] bg-[#f8f9fc] px-4 py-3">
               <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
@@ -158,6 +242,18 @@ export default function DownloadApps() {
               sizes="(min-width: 1024px) 600px, 100vw"
               className="h-auto w-full"
             />
+          </div>
+
+          {/* Push notifications stacked over the window, like they land on a desktop */}
+          <div className="pointer-events-none absolute right-[-22px] bottom-0 flex flex-col items-end gap-2.5 max-xl:right-3 max-sm:static max-sm:mt-5 max-sm:items-stretch">
+            {PUSHES.map((p, i) => (
+              <PushCard
+                key={p.title}
+                push={p}
+                className="lp-bob max-sm:w-full"
+                style={{ animationDelay: `${i * 0.7}s`, marginRight: i === 1 ? 28 : 0 }}
+              />
+            ))}
           </div>
         </div>
       </div>

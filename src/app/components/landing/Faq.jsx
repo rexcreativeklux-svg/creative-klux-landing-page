@@ -21,6 +21,18 @@ const FAQS = [
     a: "Yes. Moving up a plan adds more brand kits, copilots and monthly AI credits.",
   },
   {
+    q: "Can I resell Klux to my clients under my own brand?",
+    a: "Yes, on plans with resell clients. Add clients, give them your own plans and prices, and they pay you through Stripe, PayPal or Paystack. Creativeklux takes nothing from those payments. Plans with white label also let you use your own name, logo, domain and email.",
+  },
+  {
+    q: "Can one post go out as a Reel and a Story too?",
+    a: "Yes. Tick Post, Reel and Story for Facebook or Instagram and Klux publishes each one. On YouTube, pick Video and Short together, or a Post with up to 10 images. You can also paste a link to an image or video instead of uploading it.",
+  },
+  {
+    q: "Do the apps send push notifications?",
+    a: "Yes. The Android, Windows and Mac apps notify you when a post goes live, a client pays, a design is ready or a customer needs you. The iPhone app is on its way to the App Store.",
+  },
+  {
     q: "What if the AI can't answer a customer?",
     a: "Money questions, refunds and complaints go to Needs you with a short summary, so you can step in fast.",
   },
