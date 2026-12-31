@@ -6,11 +6,9 @@ import FeatureTabs from "./components/landing/FeatureTabs";
 import HowKluxWorks from "./components/landing/HowKluxWorks";
 import ReplacesTools from "./components/landing/ReplacesTools";
 import { OneDashboard } from "./components/landing/Showcase";
-import { RealResults, FloatingStatement } from "./components/landing/Advantages";
 import CreativesMarquee from "./components/landing/CreativesMarquee";
-import UseCases from "./components/landing/UseCases";
 import Integrations from "./components/landing/Integrations";
-import { ResultsBento, CoreValues, Analytics } from "./components/landing/Results";
+import { ResultsBento } from "./components/landing/Results";
 import Testimonials from "./components/landing/Testimonials";
 import HowItWorks from "./components/landing/HowItWorks";
 import Pricing from "./components/landing/Pricing";
@@ -85,14 +83,9 @@ export default function Home() {
         <OneDashboard />
         <PostEverywhere />
         <HowKluxWorks />
-        <RealResults />
-        <FloatingStatement />
         <CreativesMarquee />
-        <UseCases />
         <Integrations />
         <ResultsBento />
-        <CoreValues />
-        <Analytics />
         <Testimonials />
         <HowItWorks />
         <ResellWhiteLabel />
